@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b09">
+  <meta name="description" content="Q-DAY Labs — daily puzzles and an interactive way to explore post-quantum cryptography.">
+  <title>Q-DAY — Think Beyond the Quantum</title>
+  <style>
+    :root{--bg:#080b09;--panel:#101713;--panel2:#141d17;--green:#c6ff72;--green2:#8fce4f;--muted:#a3b0a5;--line:#26342a;--white:#f1f5ef}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(198,255,114,.12)}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.13em}.mark{width:29px;height:29px;border:1px solid var(--green);display:grid;place-items:center;color:var(--green);font-size:13px;transform:rotate(45deg)}.mark span{transform:rotate(-45deg)}
+    .links{display:flex;gap:27px;color:#bdc8be;font-size:13px}.links a:hover{color:var(--green)}.nav-cta,.btn{border:1px solid var(--green);padding:11px 16px;border-radius:4px;color:var(--green);font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+    .hero{padding:105px 0 78px;display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center;position:relative}
+    .eyebrow{color:var(--green);font-size:11px;letter-spacing:.2em;font-weight:800;text-transform:uppercase}.hero h1{font-size:clamp(48px,7vw,86px);line-height:.98;letter-spacing:-.065em;margin:19px 0 22px;max-width:720px}.hero h1 em{font-style:normal;color:var(--green)}.lead{max-width:540px;color:#b1beb3;font-size:17px}
+    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}.btn.primary{background:var(--green);color:#10170d}.btn.secondary{border-color:#405044;color:#dce7dc}.micro{font-size:10px;letter-spacing:.15em;color:#7f9082;margin-top:25px}
+    .terminal{background:linear-gradient(145deg,#111a13,#0b100d);border:1px solid #344735;border-radius:8px;padding:19px;box-shadow:0 20px 80px #0009;position:relative;overflow:hidden}.terminal:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(198,255,114,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(198,255,114,.035) 1px,transparent 1px);background-size:25px 25px;pointer-events:none}
+    .term-top{display:flex;justify-content:space-between;color:#91a08f;font:10px ui-monospace,monospace;letter-spacing:.12em;border-bottom:1px solid #29382c;padding-bottom:13px;position:relative}.live{color:var(--green)}
+    .puzzle{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:24px auto 18px;max-width:340px;position:relative}.cell{aspect-ratio:1;border:1px solid #344637;background:#111b14;border-radius:3px;display:grid;place-items:center;color:#8da18b;font:13px ui-monospace,monospace}.cell.path{background:#243a20;border-color:#79a94b;color:var(--green)}.cell.key{color:#ffdc76;border-color:#8d743b}.cell.wall{color:#f18a9a;border-color:#73404a}.cell.start,.cell.end{color:#10170d;background:var(--green);font-weight:900}.term-bottom{display:flex;justify-content:space-between;color:#849487;font:10px ui-monospace,monospace;position:relative}
+    .section{padding:76px 0;border-top:1px solid rgba(198,255,114,.1)}.section-head{display:flex;justify-content:space-between;gap:25px;align-items:end;margin-bottom:30px}.kicker{color:var(--green);font:800 10px ui-monospace,monospace;letter-spacing:.18em}.section h2{font-size:clamp(30px,4vw,47px);letter-spacing:-.045em;margin:9px 0 0}.section-intro{color:var(--muted);max-width:430px;font-size:14px}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:24px;min-height:190px}.card .num{color:var(--green);font:11px ui-monospace,monospace}.card h3{margin:22px 0 8px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:13px}.card small{display:inline-block;margin-top:17px;color:#9bc66c;font:10px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+    .playbox{background:var(--panel);border:1px solid #40563c;border-radius:8px;padding:22px}.playhead{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:17px}.playhead h3{margin:0;font-size:20px}.tag{color:var(--green);font:10px ui-monospace,monospace;letter-spacing:.12em}.gameframe{width:100%;height:760px;border:1px solid #29382c;border-radius:5px;background:#070a08}.fallback{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:14px;color:var(--muted);font-size:12px}
+    .manifesto{background:linear-gradient(110deg,#121b14,#0b100d);border:1px solid #2b3a2d;padding:35px;border-radius:7px;display:flex;align-items:center;justify-content:space-between;gap:30px}.manifesto h2{font-size:clamp(28px,4vw,43px);max-width:600px;margin:10px 0 0;letter-spacing:-.04em}.manifesto p{color:var(--muted);max-width:340px;font-size:13px}
+    footer{padding:35px 0 45px;border-top:1px solid var(--line);color:#849187;font-size:11px}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.footlinks{display:flex;gap:20px}.foot a:hover{color:var(--green)}
+    @media(max-width:760px){.links{display:none}.hero{grid-template-columns:1fr;padding:75px 0 55px;gap:35px}.section{padding:58px 0}.section-head{display:block}.grid3{grid-template-columns:1fr}.manifesto{display:block;padding:25px}.manifesto p{margin-bottom:22px}.gameframe{height:650px}.fallback,.foot{align-items:flex-start;flex-direction:column}.playhead{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="#top" aria-label="Q-DAY home"><span class="mark"><span>Q</span></span><span>Q-DAY</span></a>
+    <nav class="links" aria-label="Main navigation"><a href="#mission">MISSION</a><a href="#play">DAILY PUZZLE</a><a href="#learn">LEARN</a><a href="#ecosystem">ECOSYSTEM</a><a href="https://x.com/QDay_Labs" target="_blank" rel="noopener">X / COMMUNITY ↗</a></nav>
+    <a class="nav-cta" href="#play">PLAY TODAY ↗</a>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero">
+      <div>
+        <div class="eyebrow">A daily puzzle for the quantum era</div>
+        <h1>THINK BEYOND<br>THE <em>QUANTUM.</em></h1>
+        <p class="lead">Explore the ideas behind post-quantum cryptography through a daily challenge built around logic, lattices and the future of digital security.</p>
+        <div class="actions"><a class="btn primary" href="#play">Play Lattice Lock ↗</a><a class="btn secondary" href="#learn">Explore PQC</a></div>
+        <div class="micro">DAILY CHALLENGE&nbsp;&nbsp;·&nbsp;&nbsp;LATTICE PUZZLES&nbsp;&nbsp;·&nbsp;&nbsp;PQC LEARNING</div>
+      </div>
+      <div class="terminal" aria-label="Decorative puzzle preview">
+        <div class="term-top"><span>Q-DAY / LATTICE LOCK</span><span class="live">● SYSTEM READY</span></div>
+        <div class="puzzle">
+          <div class="cell start">S</div><div class="cell path">›</div><div class="cell">·</div><div class="cell key">◆</div><div class="cell">·</div><div class="cell wall">×</div><div class="cell">·</div>
+          <div class="cell">·</div><div class="cell path">↓</div><div class="cell">·</div><div class="cell path">↓</div><div class="cell">·</div><div class="cell">·</div><div class="cell">·</div>
+          <div class="cell">×</div><div class="cell path">↓</div><div class="cell">·</div><div class="cell path">↓</div><div class="cell key">◆</div><div class="cell">·</div><div class="cell">·</div>
+          <div class="cell">·</div><div class="cell path">↓</div><div class="cell">·</div><div class="cell path">→</div><div class="cell path">→</div><div class="cell path">↓</div><div class="cell">·</div>
+          <div class="cell">·</div><div class="cell">·</div><div class="cell">×</div><div class="cell">·</div><div class="cell">·</div><div class="cell path">↓</div><div class="cell">·</div>
+          <div class="cell">·</div><div class="cell key">◆</div><div class="cell">·</div><div class="cell">·</div><div class="cell">·</div><div class="cell path">→</div><div class="cell end">T</div>
+        </div>
+        <div class="term-bottom"><span>MODE: DAILY / DEMO</span><span>PATH: LOCKED IN</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="mission"><div class="wrap">
+      <div class="section-head"><div><div class="kicker">01 / THE MISSION</div><h2>Make complex ideas<br>playfully approachable.</h2></div><p class="section-intro">Q-DAY is an evolving project exploring post-quantum cryptography through interactive puzzles, accessible learning and an open community.</p></div>
+      <div class="grid3">
+        <article class="card"><div class="num">01 — PLAY</div><h3>Challenge your thinking</h3><p>Take on a focused daily puzzle. Plan your route, collect keys and solve the lattice-inspired challenge.</p></article>
+        <article class="card"><div class="num">02 — LEARN</div><h3>Explore the concepts</h3><p>Connect puzzle mechanics with the ideas, terminology and building blocks behind post-quantum cryptography.</p></article>
+        <article class="card"><div class="num">03 — BUILD</div><h3>Grow in the open</h3><p>Follow development, share feedback and help shape an open learning experience for the quantum era.</p></article>
+      </div>
+    </div></section>
+
+    <section class="section" id="play"><div class="wrap">
+      <div class="section-head"><div><div class="kicker">02 / DAILY CHALLENGE</div><h2>Enter Lattice Lock.</h2></div><p class="section-intro">Your next move is the beginning. Open the game here, or launch it in a separate tab for the full experience.</p></div>
+      <div class="playbox">
+        <div class="playhead"><h3>Q-DAY: Lattice Lock <span class="tag">V0.2</span></h3><a class="btn primary" href="https://qday-ai.github.io/qday-v02/" target="_blank" rel="noopener">Open full game ↗</a></div>
+        <iframe class="gameframe" src="https://qday-ai.github.io/qday-v02/" title="Q-DAY Lattice Lock game" loading="lazy" allow="fullscreen"></iframe>
+        <div class="fallback"><span>If the game does not appear here, the game host may restrict embedding. Use the full-game link above.</span><a href="https://qday-ai.github.io/qday-v02/" target="_blank" rel="noopener">Launch Lattice Lock ↗</a></div>
+      </div>
+    </div></section>
+
+    <section class="section" id="learn"><div class="wrap">
+      <div class="section-head"><div><div class="kicker">03 / LEARNING LAB</div><h2>From puzzle to protocol.</h2></div><p class="section-intro">A learning space in development, designed to make post-quantum cryptography easier to explore step by step.</p></div>
+      <div class="grid3">
+        <article class="card"><div class="num">01 / KEY ENCAPSULATION</div><h3>ML-KEM</h3><p>Understand the role of a key-encapsulation mechanism in establishing shared secrets in a post-quantum setting.</p><small>Learning module · in development</small></article>
+        <article class="card"><div class="num">02 / MATHEMATICAL FOUNDATIONS</div><h3>Lattice Cryptography</h3><p>Discover why mathematical lattice problems are important to several modern post-quantum cryptographic constructions.</p><small>Learning module · in development</small></article>
+        <article class="card"><div class="num">03 / PRACTICE</div><h3>Interactive Challenges</h3><p>Build familiarity with core concepts through guided explanations, small experiments and puzzle-based learning.</p><small>Learning module · planned</small></article>
+      </div>
+    </div></section>
+
+    <section class="section" id="ecosystem"><div class="wrap">
+      <div class="manifesto"><div><div class="kicker">04 / OPEN ECOSYSTEM</div><h2>Learn together.<br>Build in the open.</h2></div><div><p>Q-DAY Labs is growing into an open space for curious players, learners and builders exploring post-quantum cryptography.</p><a class="btn secondary" href="https://x.com/QDay_Labs" target="_blank" rel="noopener">Follow Q-DAY on X ↗</a></div></div>
+      <div class="grid3" style="margin-top:15px">
+        <article class="card"><div class="num">COMMUNITY</div><h3>Join Q-DAY Labs</h3><p>Follow project updates, share feedback and take part in the conversation.</p><small><a href="https://x.com/QDay_Labs" target="_blank" rel="noopener">@QDay_Labs on X ↗</a></small></article>
+        <article class="card"><div class="num">OPEN SOURCE</div><h3>Build with us</h3><p>Explore the code, report issues and help improve the experience.</p><small><a href="https://github.com/qday-ai" target="_blank" rel="noopener">GitHub ↗</a></small></article>
+        <article class="card"><div class="num">FUTURE ECOSYSTEM</div><h3>Progress with purpose</h3><p>We are exploring XP, achievements and community reputation to recognize learning and meaningful contributions.</p><small>Under exploration</small></article>
+      </div>
+      <div class="grid3" style="margin-top:14px">
+        <article class="card"><div class="num">FUTURE TOKEN EXPLORATION</div><h3>Utility before speculation</h3><p>Potential token-based utilities may be explored to support ecosystem participation and long-term development, if there is a clear need.</p><small>Exploratory · no launch announced</small></article>
+        <article class="card"><div class="num">ACHIEVEMENTS</div><h3>Celebrate what you learn</h3><p>Future learning milestones and puzzle achievements may help players track their progress.</p><small>Planned concept</small></article>
+        <article class="card"><div class="num">OPEN DEVELOPMENT</div><h3>Shape what comes next</h3><p>Community feedback will help guide future learning tools, features and ecosystem priorities.</p><small>Join the conversation</small></article>
+      </div>
+    </div></section>
+  </main>
+
+  <footer><div class="wrap foot"><a class="brand" href="#top"><span class="mark"><span>Q</span></span><span>Q-DAY</span></a><span>Exploring the post-quantum future, one puzzle at a time.</span><div class="footlinks"><a href="https://x.com/QDay_Labs" target="_blank" rel="noopener">X / QDay_Labs</a><a href="https://github.com/qday-ai" target="_blank" rel="noopener">GitHub</a><a href="https://qday-ai.github.io/qday-v02/" target="_blank" rel="noopener">Play</a><a href="#top">Back to top ↑</a></div></div></footer>
+</body>
+</html>
