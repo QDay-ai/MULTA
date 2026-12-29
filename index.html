@@ -1,140 +1,80 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b09">
-  <meta name="description" content="Q-DAY Labs — an evolving AI-powered post-quantum learning ecosystem. Learn cryptography, solve challenges, verify solutions and contribute.">
-  <title>Q-DAY Labs — AI-Powered Post-Quantum Learning</title>
-  <style>
-    :root{--bg:#080b09;--panel:#101713;--panel2:#141d17;--green:#c6ff72;--green2:#8fce4f;--muted:#a3b0a5;--line:#26342a;--white:#f1f5ef}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(198,255,114,.12)}
-    .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.13em}.mark{width:29px;height:29px;border:1px solid var(--green);display:grid;place-items:center;color:var(--green);font-size:13px;transform:rotate(45deg)}.mark span{transform:rotate(-45deg)}
-    .links{display:flex;gap:27px;color:#bdc8be;font-size:13px}.links a:hover{color:var(--green)}.nav-cta,.btn{border:1px solid var(--green);padding:11px 16px;border-radius:4px;color:var(--green);font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
-    .hero{padding:105px 0 78px;display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center;position:relative}
-    .eyebrow{color:var(--green);font-size:11px;letter-spacing:.2em;font-weight:800;text-transform:uppercase}.hero h1{font-size:clamp(48px,7vw,86px);line-height:.98;letter-spacing:-.065em;margin:19px 0 22px;max-width:720px}.hero h1 em{font-style:normal;color:var(--green)}.lead{max-width:540px;color:#b1beb3;font-size:17px}
-    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}.btn.primary{background:var(--green);color:#10170d}.btn.secondary{border-color:#405044;color:#dce7dc}.micro{font-size:10px;letter-spacing:.15em;color:#7f9082;margin-top:25px}
-    .terminal{background:linear-gradient(145deg,#111a13,#0b100d);border:1px solid #344735;border-radius:8px;padding:19px;box-shadow:0 20px 80px #0009;position:relative;overflow:hidden}.terminal:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(198,255,114,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(198,255,114,.035) 1px,transparent 1px);background-size:25px 25px;pointer-events:none}
-    .term-top{display:flex;justify-content:space-between;color:#91a08f;font:10px ui-monospace,monospace;letter-spacing:.12em;border-bottom:1px solid #29382c;padding-bottom:13px;position:relative}.live{color:var(--green)}
-    .puzzle{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:24px auto 18px;max-width:340px;position:relative}.cell{aspect-ratio:1;border:1px solid #344637;background:#111b14;border-radius:3px;display:grid;place-items:center;color:#8da18b;font:13px ui-monospace,monospace}.cell.path{background:#243a20;border-color:#79a94b;color:var(--green)}.cell.key{color:#ffdc76;border-color:#8d743b}.cell.wall{color:#f18a9a;border-color:#73404a}.cell.start,.cell.end{color:#10170d;background:var(--green);font-weight:900}.term-bottom{display:flex;justify-content:space-between;color:#849487;font:10px ui-monospace,monospace;position:relative}
-    .section{padding:76px 0;border-top:1px solid rgba(198,255,114,.1)}.section-head{display:flex;justify-content:space-between;gap:25px;align-items:end;margin-bottom:30px}.kicker{color:var(--green);font:800 10px ui-monospace,monospace;letter-spacing:.18em}.section h2{font-size:clamp(30px,4vw,47px);letter-spacing:-.045em;margin:9px 0 0}.section-intro{color:var(--muted);max-width:430px;font-size:14px}
-    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:24px;min-height:190px}.card .num{color:var(--green);font:11px ui-monospace,monospace}.card h3{margin:22px 0 8px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:13px}.card small{display:inline-block;margin-top:17px;color:#9bc66c;font:10px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
-    .learn-grid .card{min-height:100%;display:flex;flex-direction:column}.learn-grid .card h3{margin-top:17px}.learn-grid .card p{line-height:1.7}.learn-grid .card small{margin-top:auto;padding-top:18px}.learn-note{margin-top:16px;padding:16px 18px;border-left:2px solid var(--green);background:#0d140f;color:#aeb9af;font-size:12px}
-    .playbox{background:var(--panel);border:1px solid #40563c;border-radius:8px;padding:22px}.playhead{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:17px}.playhead h3{margin:0;font-size:20px}.tag{color:var(--green);font:10px ui-monospace,monospace;letter-spacing:.12em}.gameframe{width:100%;height:760px;border:1px solid #29382c;border-radius:5px;background:#070a08}.fallback{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:14px;color:var(--muted);font-size:12px}
-    .manifesto{background:linear-gradient(110deg,#121b14,#0b100d);border:1px solid #2b3a2d;padding:35px;border-radius:7px;display:flex;align-items:center;justify-content:space-between;gap:30px}.manifesto h2{font-size:clamp(28px,4vw,43px);max-width:600px;margin:10px 0 0;letter-spacing:-.04em}.manifesto p{color:var(--muted);max-width:340px;font-size:13px}
-    footer{padding:35px 0 45px;border-top:1px solid var(--line);color:#849187;font-size:11px}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.footlinks{display:flex;gap:20px}.foot a:hover{color:var(--green)}
-
-    .status{display:inline-flex;align-items:center;gap:7px;border:1px solid #405044;border-radius:3px;padding:5px 8px;color:#b9c9b9;font:800 9px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
-    .status.live{border-color:#557a3e;color:var(--green);background:#152011}
-    .status.planned{border-color:#5a5131;color:#e5ca82;background:#19160d}
-    .ai-intro{max-width:760px;color:#b1beb3;font-size:15px;margin-top:15px}
-    .ai-grid .card{min-height:220px}
-    .ai-grid .card h3{margin-top:16px}
-    .ai-grid .card p{line-height:1.7}
-    .workflow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
-    .step{border:1px solid var(--line);background:#0d140f;border-radius:5px;padding:16px}
-    .step b{display:block;color:var(--green);font:11px ui-monospace,monospace;margin-bottom:8px}
-    .step span{font-size:12px;color:#bdc8be}
-    .principle{margin-top:18px;padding:17px 19px;border-left:2px solid var(--green);background:#0d140f;color:#aeb9af;font-size:12px;line-height:1.7}
-    .roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
-    .roadmap .card{min-height:165px}
-    @media(max-width:760px){.workflow{grid-template-columns:1fr 1fr}.roadmap{grid-template-columns:1fr}}
-    @media(max-width:760px){.links{display:none}.hero{grid-template-columns:1fr;padding:75px 0 55px;gap:35px}.section{padding:58px 0}.section-head{display:block}.grid3{grid-template-columns:1fr}.manifesto{display:block;padding:25px}.manifesto p{margin-bottom:22px}.gameframe{height:650px}.fallback,.foot{align-items:flex-start;flex-direction:column}.playhead{align-items:flex-start;flex-direction:column}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090713">
+<meta name="description" content="MULTA — AI-powered post-quantum intelligence, interactive cryptography challenges, and an open security learning ecosystem.">
+<title>MULTA — Intelligence for the Post-Quantum Era</title>
+<style>
+:root{--bg:#090713;--panel:#131022;--panel2:#19152d;--gold:#e9c36a;--gold2:#ffe5a0;--purple:#8e6cff;--blue:#63b7ff;--muted:#aaa5bd;--line:#302847;--white:#f5f2ff;--green:#9de5b0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#251747 0,transparent 37%),radial-gradient(ellipse at 0% 40%,#101c3a 0,transparent 32%),var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 42px));margin:auto}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.18em}.logo{width:32px;height:32px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);transform:rotate(45deg);box-shadow:0 0 24px #e9c36a33}.logo span{transform:rotate(-45deg)}.links{display:flex;gap:24px;color:#c7c1d9;font-size:12px;letter-spacing:.08em}.links a:hover{color:var(--gold)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 17px;border:1px solid var(--gold);border-radius:5px;color:var(--gold);font-size:11px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}.btn.primary{background:linear-gradient(120deg,#f0d48b,#c69a43);color:#171124;border:0}.btn.ghost{border-color:#51446f;color:#ddd5f3}.hero{padding:105px 0 85px;display:grid;grid-template-columns:1.05fr .95fr;gap:58px;align-items:center}.eyebrow,.kicker{color:var(--gold);font:800 10px ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(48px,7vw,88px);line-height:.96;letter-spacing:-.07em;margin:19px 0 23px}.hero h1 em{font-style:normal;color:var(--gold)}.lead{max-width:570px;color:#c1bbd2;font-size:17px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.micro{font:10px ui-monospace,monospace;letter-spacing:.13em;color:#88819d;margin-top:24px}.visual{position:relative;min-height:390px;border:1px solid #56447a;border-radius:12px;background:linear-gradient(145deg,#19142b,#0d1020 70%);overflow:hidden;box-shadow:0 25px 90px #0008}.visual:before{content:"";position:absolute;inset:0;background:linear-gradient(#9b80ff10 1px,transparent 1px),linear-gradient(90deg,#9b80ff10 1px,transparent 1px);background-size:27px 27px;mask-image:linear-gradient(to bottom,#000,transparent 95%)}.orb{position:absolute;width:250px;height:250px;border-radius:50%;border:1px solid #e9c36a77;left:50%;top:48%;transform:translate(-50%,-50%);box-shadow:0 0 55px #8e6cff24,inset 0 0 50px #63b7ff14}.orb:before,.orb:after{content:"";position:absolute;inset:25px;border:1px solid #63b7ff55;border-radius:50%;transform:rotateX(65deg) rotateZ(25deg)}.orb:after{inset:55px;transform:rotateY(65deg) rotateZ(-35deg);border-color:#e9c36a88}.node{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--gold2);box-shadow:0 0 18px var(--gold)}.n1{left:22%;top:28%}.n2{right:18%;top:22%;background:var(--blue);box-shadow:0 0 18px var(--blue)}.n3{right:24%;bottom:22%}.n4{left:18%;bottom:28%;background:var(--purple);box-shadow:0 0 18px var(--purple)}.visual-label{position:absolute;left:22px;right:22px;bottom:20px;display:flex;justify-content:space-between;color:#9e96b8;font:10px ui-monospace,monospace;letter-spacing:.1em}.visual-label b{color:var(--gold)}.section{padding:76px 0;border-top:1px solid #ffffff10}.head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:30px}.section h2{font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-.05em;margin:10px 0 0}.intro{max-width:440px;color:var(--muted);font-size:14px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.card{padding:24px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(145deg,#19152a,#100e1c);min-height:190px}.card .num{font:10px ui-monospace,monospace;color:var(--gold);letter-spacing:.13em}.card h3{font-size:19px;margin:17px 0 8px}.card p{font-size:13px;color:var(--muted);margin:0;line-height:1.7}.status{display:inline-flex;margin-top:18px;border:1px solid #51466d;border-radius:3px;padding:5px 8px;color:#d0c8e5;font:800 9px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}.status.live{border-color:#4c7857;color:var(--green);background:#14231b}.status.build{border-color:#5b4b8b;color:#c5b4ff;background:#1a1530}.status.plan{border-color:#695631;color:var(--gold2);background:#211b10}.learn .card{min-height:260px}.note{margin-top:16px;padding:16px 18px;border-left:2px solid var(--gold);background:#151126;color:#b9b2ca;font-size:12px}.toolbox{border:1px solid #473b68;border-radius:9px;background:linear-gradient(145deg,#18142a,#0e0d19);padding:22px}.toolbox h3{margin:0 0 8px}.toolbox p{color:var(--muted);font-size:13px}.toolbox textarea{width:100%;min-height:145px;background:#090812;border:1px solid #3b3155;border-radius:5px;color:#eee8ff;padding:13px;font:12px ui-monospace,monospace;resize:vertical}.toolbox textarea:focus{outline:1px solid var(--purple)}.toolrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}.disabled{opacity:.55;cursor:not-allowed}.api-note{color:#d8c58f;font:10px ui-monospace,monospace;letter-spacing:.08em}.gamebox{border:1px solid #51416f;background:#131022;border-radius:9px;padding:22px}.gamehead{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}.gamehead h3{margin:0}.frame{width:100%;height:680px;border:1px solid #352b4d;border-radius:6px;background:#080713}.bounty{border:1px solid #75603b;border-radius:10px;padding:30px;background:radial-gradient(circle at 90% 10%,#49321c77,transparent 42%),linear-gradient(120deg,#1d1730,#11101d);display:flex;align-items:center;justify-content:space-between;gap:30px}.bounty h2{margin:10px 0;font-size:clamp(30px,4vw,48px)}.amount{font-size:clamp(36px,6vw,65px);font-weight:900;letter-spacing:-.06em;color:var(--gold2)}.small{font-size:11px;color:#aaa1b7;max-width:560px}.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.foot{padding:36px 0 45px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;color:#8f88a4;font-size:11px}.footlinks{display:flex;gap:18px}.foot a:hover{color:var(--gold)}
+@media(max-width:800px){.links{display:none}.hero{grid-template-columns:1fr;padding:75px 0 55px;gap:35px}.visual{min-height:320px}.grid3,.grid2,.roadmap{grid-template-columns:1fr}.head{display:block}.bounty{display:block}.frame{height:580px}.foot{align-items:flex-start;flex-direction:column}.gamehead,.toolrow{align-items:flex-start;flex-direction:column}}
+</style>
 </head>
 <body>
-  <header class="wrap nav">
-    <a class="brand" href="#top" aria-label="Q-DAY home"><span class="mark"><span>Q</span></span><span>Q-DAY</span></a>
-    <nav class="links" aria-label="Main navigation"><a href="#mission">MISSION</a><a href="#play">DAILY PUZZLE</a><a href="#learn">LEARN</a><a href="#ai-lab">AI LAB</a><a href="#ecosystem">ECOSYSTEM</a><a href="https://x.com/QDay_Labs" target="_blank" rel="noopener">X / COMMUNITY ↗</a></nav>
-    <a class="nav-cta" href="#play">PLAY TODAY ↗</a>
-  </header>
-  <main id="top">
-    <section class="wrap hero">
-      <div>
-        <div class="eyebrow">A daily puzzle for the quantum era</div>
-        <h1>THINK BEYOND<br>THE <em>QUANTUM.</em></h1>
-        <p class="lead">Explore the ideas behind post-quantum cryptography through a daily challenge built around logic, lattices and the future of digital security.</p>
-        <div class="actions"><a class="btn primary" href="#play">Play Lattice Lock ↗</a><a class="btn secondary" href="#learn">Explore PQC</a></div>
-        <div class="micro">DAILY CHALLENGE&nbsp;&nbsp;·&nbsp;&nbsp;LATTICE PUZZLES&nbsp;&nbsp;·&nbsp;&nbsp;PQC LEARNING</div>
-      </div>
-      <div class="terminal" aria-label="Decorative puzzle preview">
-        <div class="term-top"><span>Q-DAY / LATTICE LOCK</span><span class="live">● SYSTEM READY</span></div>
-        <div class="puzzle">
-          <div class="cell start">S</div><div class="cell path">›</div><div class="cell">·</div><div class="cell key">◆</div><div class="cell">·</div><div class="cell wall">×</div><div class="cell">·</div>
-          <div class="cell">·</div><div class="cell path">↓</div><div class="cell">·</div><div class="cell path">↓</div><div class="cell">·</div><div class="cell">·</div><div class="cell">·</div>
-          <div class="cell">×</div><div class="cell path">↓</div><div class="cell">·</div><div class="cell path">↓</div><div class="cell key">◆</div><div class="cell">·</div><div class="cell">·</div>
-          <div class="cell">·</div><div class="cell path">↓</div><div class="cell">·</div><div class="cell path">→</div><div class="cell path">→</div><div class="cell path">↓</div><div class="cell">·</div>
-          <div class="cell">·</div><div class="cell">·</div><div class="cell wall">×</div><div class="cell">·</div><div class="cell">·</div><div class="cell path">↓</div><div class="cell">·</div>
-          <div class="cell">·</div><div class="cell key">◆</div><div class="cell">·</div><div class="cell">·</div><div class="cell">·</div><div class="cell path">→</div><div class="cell end">T</div>
-        </div>
-        <div class="term-bottom"><span>MODE: DAILY / DEMO</span><span>PATH: LOCKED IN</span></div>
-      </div>
-    </section>
-    <section class="section" id="mission"><div class="wrap">
-      <div class="section-head"><div><div class="kicker">01 / THE MISSION</div><h2>Make complex ideas<br>playfully approachable.</h2></div><p class="section-intro">Q-DAY is an evolving project exploring post-quantum cryptography through interactive puzzles, accessible learning and an open community.</p></div>
-      <div class="grid3">
-        <article class="card"><div class="num">01 — PLAY</div><h3>Challenge your thinking</h3><p>Take on a focused daily puzzle. Plan your route, collect keys and solve the lattice-inspired challenge.</p></article>
-        <article class="card"><div class="num">02 — LEARN</div><h3>Explore the concepts</h3><p>Connect puzzle mechanics with the ideas, terminology and building blocks behind post-quantum cryptography.</p></article>
-        <article class="card"><div class="num">03 — BUILD</div><h3>Grow in the open</h3><p>Follow development, share feedback and help shape an open learning experience for the quantum era.</p></article>
-      </div>
-    </div></section>
-    <section class="section" id="play"><div class="wrap">
-      <div class="section-head"><div><div class="kicker">02 / DAILY CHALLENGE</div><h2>Enter Lattice Lock.</h2></div><p class="section-intro">Your next move is the beginning. Open the game here, or launch it in a separate tab for the full experience.</p></div>
-      <div class="playbox">
-        <div class="playhead"><h3>Q-DAY: Lattice Lock <span class="tag">V0.2</span></h3><a class="btn primary" href="https://qday-ai.github.io/qday-v02/" target="_blank" rel="noopener">Open full game ↗</a></div>
-        <iframe class="gameframe" src="https://qday-ai.github.io/qday-v02/" title="Q-DAY Lattice Lock game" loading="lazy" allow="fullscreen"></iframe>
-        <div class="fallback"><span>If the game does not appear here, the game host may restrict embedding. Use the full-game link above.</span><a href="https://qday-ai.github.io/qday-v02/" target="_blank" rel="noopener">Launch Lattice Lock ↗</a></div>
-      </div>
-    </div></section>
-    <section class="section" id="learn"><div class="wrap">
-      <div class="section-head"><div><div class="kicker">03 / PQC LEARNING LAB</div><h2>Understand the technology.<br>Explore the future.</h2></div><p class="section-intro">Start with the quantum threat, discover the foundations of post-quantum cryptography, and connect the ideas to an interactive daily challenge.</p></div>
-      <div class="grid3 learn-grid">
-        <article class="card"><div class="num">01 / THE QUANTUM THREAT</div><h3>Why Post-Quantum?</h3><p>Today's widely used public-key systems, including RSA and elliptic-curve cryptography (ECC), rely on mathematical problems that classical computers struggle to solve. A sufficiently powerful fault-tolerant quantum computer running Shor's algorithm could break the foundations of these systems.<br><br>There is also a risk today: attackers may collect encrypted data now and try to decrypt it later — a threat known as <strong>Harvest Now, Decrypt Later</strong>. Post-Quantum Cryptography develops new methods designed to resist attacks from both classical and quantum computers.</p><small>THE REASON TO PREPARE</small></article>
-        <article class="card"><div class="num">02 / NIST FIPS 203</div><h3>What is ML-KEM?</h3><p>ML-KEM (Module-Lattice-Based Key-Encapsulation Mechanism), standardized by NIST in FIPS 203, enables two parties to establish a shared secret over an insecure communication channel.<br><br>Unlike RSA, it does not rely on integer factorization. Its security is based on structured mathematical problems related to module lattices. ML-KEM is designed to provide security against attackers using classical and quantum computing techniques.</p><small>THE STANDARD BEHIND KEY ESTABLISHMENT</small></article>
-        <article class="card"><div class="num">03 / FROM CONCEPT TO PLAY</div><h3>How This Puzzle Connects</h3><p>Real lattice-based cryptography involves complex mathematical structures in high-dimensional spaces — far beyond what a screen-based puzzle can represent.<br><br>Q-DAY: Lattice Lock turns some of the intuition behind structured spaces, constraints, keys and paths into an accessible two-minute daily challenge. Navigate the grid, avoid obstacles, collect keys and find your way from S to T.</p><small>AN INTERACTIVE LEARNING EXPERIENCE</small></article>
-      </div>
-      <div class="learn-note"><strong>Important distinction:</strong> Lattice Lock is inspired by broad ideas associated with lattice-based systems. It is an educational puzzle, not a simulation of ML-KEM and does not perform cryptographic key encapsulation.</div>
-    </div></section>
-
-    <section class="section" id="ai-lab"><div class="wrap">
-      <div class="section-head">
-        <div><div class="kicker">04 / Q-DAY AI LAB</div><h2>Learn with AI.<br>Build with the community.</h2></div>
-        <p class="section-intro">Our planned AI learning and puzzle-creation layer is designed to help players understand the ideas behind each challenge, analyze their solutions and contribute new puzzles.</p>
-      </div>
-      <p class="ai-intro">Q-DAY AI Lab is a roadmap for an AI-assisted post-quantum learning experience. The concepts below are planned capabilities, not claims that an AI coach or automated creator platform is already live.</p>
-      <div class="grid3 ai-grid" style="margin-top:25px">
-        <article class="card"><div class="num">01 / LEARN</div><h3>AI Cryptography Coach</h3><p>Introduce a short, reviewed PQC concept before each daily challenge — from key encapsulation and ML-KEM to the role of lattice-based cryptography.</p><small><span class="status planned">Planned</span></small></article>
-        <article class="card"><div class="num">02 / UNDERSTAND</div><h3>Solution Analysis</h3><p>After a puzzle, explain the player's route, constraints and decisions in plain language, connecting game mechanics to the day's learning topic.</p><small><span class="status planned">Planned</span></small></article>
-        <article class="card"><div class="num">03 / CREATE</div><h3>Community Puzzle Creator</h3><p>Let experienced players submit original grid challenges, document their rules and share them with the Q-DAY community for review.</p><small><span class="status planned">Planned</span></small></article>
-        <article class="card"><div class="num">04 / CHECK</div><h3>AI-Assisted Puzzle Review</h3><p>Use AI to help inspect puzzle descriptions and flag potential issues. A deterministic solver and rule checker must confirm solvability and valid paths before publication.</p><small><span class="status planned">Planned</span></small></article>
-        <article class="card"><div class="num">05 / CONTRIBUTE</div><h3>Proof of Contribution</h3><p>Recognize useful work such as high-quality puzzles, learning resources, testing and constructive community support through reputation and achievement records.</p><small><span class="status planned">Planned</span></small></article>
-        <article class="card"><div class="num">06 / BUILD</div><h3>Developer Tools</h3><p>Explore future puzzle formats, validation interfaces and documented tools that developers and educators could use in their own learning experiences.</p><small><span class="status planned">Future exploration</span></small></article>
-      </div>
-      <div class="kicker" style="margin-top:42px">THE CONTRIBUTION LOOP</div>
-      <div class="workflow">
-        <div class="step"><b>01 — PLAY</b><span>Take on a daily puzzle and explore a PQC concept.</span></div>
-        <div class="step"><b>02 — UNDERSTAND</b><span>Review an explanation of the route and its constraints.</span></div>
-        <div class="step"><b>03 — CREATE</b><span>Submit a community puzzle or learning contribution.</span></div>
-        <div class="step"><b>04 — VERIFY</b><span>Run deterministic checks before a challenge is accepted.</span></div>
-      </div>
-      <div class="principle"><strong>Trust and accuracy:</strong> AI can assist with explanations, drafting and review, but it does not establish cryptographic correctness. Puzzle solvability, rule compliance and leaderboard results must be checked by deterministic, reproducible software. Q-DAY's game remains an educational analogy and does not implement ML-KEM.</div>
-    </div></section>
-    <section class="section" id="ecosystem"><div class="wrap">
-      <div class="manifesto"><div><div class="kicker">05 / OPEN ECOSYSTEM</div><h2>Learn together.<br>Build in the open.</h2></div><div><p>Q-DAY Labs is building an open learning ecosystem for players, educators and developers exploring post-quantum cryptography. We will label live features clearly and publish future concepts as they move toward implementation.</p><a class="btn secondary" href="https://x.com/QDay_Labs" target="_blank" rel="noopener">Follow Q-DAY on X ↗</a></div></div>
-      <div class="grid3" style="margin-top:15px">
-        <article class="card"><div class="num">COMMUNITY</div><h3>Join Q-DAY Labs</h3><p>Follow project updates, share feedback and take part in the conversation.</p><small><a href="https://x.com/QDay_Labs" target="_blank" rel="noopener">@QDay_Labs on X ↗</a></small></article>
-        <article class="card"><div class="num">OPEN SOURCE</div><h3>Build with us</h3><p>Explore the code, report issues and help improve the experience.</p><small><a href="https://github.com/qday-ai" target="_blank" rel="noopener">GitHub ↗</a></small></article>
-        <article class="card"><div class="num">FUTURE ECOSYSTEM</div><h3>Progress with purpose</h3><p>We are exploring XP, achievements and community reputation to recognize learning and meaningful contributions.</p><small>Under exploration</small></article>
-      </div>
-      <div class="grid3" style="margin-top:14px">
-        <article class="card"><div class="num">FUTURE TOKEN EXPLORATION</div><h3>Utility before speculation</h3><p>Any future token utility will be considered only if it serves a real ecosystem need, has transparent rules and receives appropriate legal review. No token launch or return is promised.</p><small>Exploratory · no launch announced</small></article>
-        <article class="card"><div class="num">ACHIEVEMENTS</div><h3>Celebrate what you learn</h3><p>Future learning milestones, verified puzzle results and meaningful community contributions may help players track their progress.</p><small>Planned concept</small></article>
-        <article class="card"><div class="num">OPEN DEVELOPMENT</div><h3>Shape what comes next</h3><p>Community feedback will help guide future learning tools, features and ecosystem priorities.</p><small>Join the conversation</small></article>
-      </div>
-    </div></section>
-  </main>
-  <footer><div class="wrap foot"><a class="brand" href="#top"><span class="mark"><span>Q</span></span><span>Q-DAY</span></a><span>Learn cryptography. Solve challenges. Verify solutions. Build together.</span><div class="footlinks"><a href="https://x.com/QDay_Labs" target="_blank" rel="noopener">X / QDay_Labs</a><a href="https://github.com/qday-ai" target="_blank" rel="noopener">GitHub</a><a href="https://qday-ai.github.io/qday-v02/" target="_blank" rel="noopener">Play</a><a href="#top">Back to top ↑</a></div></div></footer>
+<header class="wrap nav">
+  <a class="brand" href="#top"><span class="logo"><span>M</span></span><span>MULTA</span></a>
+  <nav class="links"><a href="#ecosystem">ECOSYSTEM</a><a href="#intelligence">AI INTELLIGENCE</a><a href="#lattice">LATTICE LOCK</a><a href="#learn">PQC LEARN</a><a href="#bounty">BOUNTY</a></nav>
+  <a class="btn" href="https://x.com/QDay_Labs" target="_blank" rel="noopener">COMMUNITY ↗</a>
+</header>
+<main id="top">
+<section class="wrap hero">
+  <div>
+    <div class="eyebrow">AI · PQC · SECURITY · AGENT INTELLIGENCE</div>
+    <h1>BUILDING<br>INTELLIGENCE FOR<br>THE <em>POST-QUANTUM</em><br>ERA.</h1>
+    <p class="lead">Interactive cryptography challenges, AI-assisted security intelligence, and a growing learning ecosystem for the next era of digital trust.</p>
+    <div class="actions"><a class="btn primary" href="#ecosystem">Explore MULTA ↗</a><a class="btn ghost" href="https://qday-ai.github.io/qday-v02/" target="_blank" rel="noopener">Play Lattice Lock ↗</a></div>
+    <div class="micro">LEARN THE MATH&nbsp; · &nbsp;TEST THE LOGIC&nbsp; · &nbsp;BUILD MORE SECURE SYSTEMS</div>
+  </div>
+  <div class="visual" aria-label="Abstract lattice network illustration"><div class="orb"></div><i class="node n1"></i><i class="node n2"></i><i class="node n3"></i><i class="node n4"></i><div class="visual-label"><span><b>MULTA</b> / INTELLIGENCE NETWORK</span><span>AI × PQC</span></div></div>
+</section>
+<section class="section" id="ecosystem"><div class="wrap">
+  <div class="head"><div><div class="kicker">01 / THE ECOSYSTEM</div><h2>One mission.<br>Multiple intelligence layers.</h2></div><p class="intro">MULTA brings interactive learning and AI-assisted security concepts together. Live products, active development and future research are clearly separated.</p></div>
+  <div class="grid3">
+    <article class="card"><div class="num">01 — INTERACTIVE PQC</div><h3>Lattice Lock</h3><p>A daily lattice-inspired puzzle experience that makes cryptography concepts approachable through constraints, paths and keys.</p><span class="status live">Live game</span></article>
+    <article class="card"><div class="num">02 — AI INTELLIGENCE</div><h3>Crypto Researcher</h3><p>AI-assisted explanations and research workflows for cryptographic concepts, standards and post-quantum migration topics.</p><span class="status build">Backend candidate</span></article>
+    <article class="card"><div class="num">03 — SECURITY</div><h3>Smart Contract Scanner</h3><p>Early Solidity pattern screening to surface selected risky constructs and provide remediation pointers for further review.</p><span class="status build">Heuristic prototype</span></article>
+    <article class="card"><div class="num">04 — PQC READINESS</div><h3>PQC Intelligence Scanner</h3><p>Identify references to classical and post-quantum algorithms in submitted source text to support an initial migration discussion.</p><span class="status build">Heuristic prototype</span></article>
+    <article class="card"><div class="num">05 — AGENT NETWORK</div><h3>Multi-Role Agent Review</h3><p>Three AI review perspectives covering cryptography, security and architecture, coordinated into one preliminary review response.</p><span class="status build">Backend candidate</span></article>
+    <article class="card"><div class="num">06 — LEARNING</div><h3>PQC Learning Lab</h3><p>Build a structured path through ML-KEM, lattice concepts, standards and the practical reasons to prepare for the post-quantum era.</p><span class="status plan">Expanding</span></article>
+  </div>
+</div></section>
+<section class="section" id="intelligence"><div class="wrap">
+  <div class="head"><div><div class="kicker">02 / AI INTELLIGENCE HUB</div><h2>From signals to<br>security insight.</h2></div><p class="intro">The initial backend candidate includes bounded endpoints for preliminary scanning and AI-assisted analysis. These tools are not yet connected to the live production Worker.</p></div>
+  <div class="grid2">
+    <div class="toolbox"><div class="num">TOOL 01 / PQC REFERENCE SCAN</div><h3>Inspect algorithm references</h3><p>Paste a short source excerpt to identify references to RSA, ECDSA, ML-KEM, ML-DSA and related terms.</p><textarea aria-label="Source text for PQC scan" placeholder="// Paste source text here (up to 12,000 characters)" disabled></textarea><div class="toolrow"><span class="api-note">STAGING API NOT DEPLOYED</span><button class="btn disabled" type="button" disabled>Scan source</button></div></div>
+    <div class="toolbox"><div class="num">TOOL 02 / SOLIDITY PATTERN SCAN</div><h3>Review selected code patterns</h3><p>Paste Solidity code to flag selected constructs such as tx.origin, delegatecall and timestamp dependence.</p><textarea aria-label="Solidity source for contract scan" placeholder="// Paste Solidity code here (up to 12,000 characters)" disabled></textarea><div class="toolrow"><span class="api-note">STAGING API NOT DEPLOYED</span><button class="btn disabled" type="button" disabled>Scan contract</button></div></div>
+  </div>
+  <div class="note"><strong>Scope and accuracy:</strong> These prototype scanners use text and pattern matching. They are not a full cryptographic implementation review, Solidity AST analysis, Slither run, fuzzing, exploit validation or professional security audit. AI output is advisory and may be incomplete or incorrect.</div>
+</div></section>
+<section class="section" id="lattice"><div class="wrap">
+  <div class="head"><div><div class="kicker">03 / INTERACTIVE PQC</div><h2>Enter the lattice.<br>Unlock the logic.</h2></div><p class="intro">Lattice Lock remains the live entry point to the MULTA ecosystem. The puzzle is inspired by broad lattice concepts, not a cryptographic implementation.</p></div>
+  <div class="gamebox"><div class="gamehead"><h3>MULTA / Lattice Lock <span class="status live">Live</span></h3><a class="btn primary" href="https://qday-ai.github.io/qday-v02/" target="_blank" rel="noopener">Open full game ↗</a></div><iframe class="frame" src="https://qday-ai.github.io/qday-v02/" title="Lattice Lock interactive puzzle" loading="lazy" allow="fullscreen"></iframe><p class="small">If the game cannot be embedded, open it in a new tab using the button above.</p></div>
+</div></section>
+<section class="section learn" id="learn"><div class="wrap">
+  <div class="head"><div><div class="kicker">04 / PQC LEARNING LAB</div><h2>Understand what<br>changes after quantum.</h2></div><p class="intro">A short learning path through the threat, the standards and the connection between lattice mathematics and the puzzle experience.</p></div>
+  <div class="grid3">
+    <article class="card"><div class="num">01 / THE QUANTUM THREAT</div><h3>Why Post-Quantum?</h3><p>RSA and elliptic-curve cryptography rely on problems that a sufficiently powerful fault-tolerant quantum computer could attack using Shor's algorithm. “Harvest now, decrypt later” makes migration planning relevant before such computers arrive.</p><span class="status live">Learning content</span></article>
+    <article class="card"><div class="num">02 / NIST FIPS 203</div><h3>What is ML-KEM?</h3><p>ML-KEM is a module-lattice-based key-encapsulation mechanism standardized in NIST FIPS 203. It enables two parties to establish a shared secret over an insecure channel and is designed to resist known classical and quantum attacks.</p><span class="status live">Learning content</span></article>
+    <article class="card"><div class="num">03 / FROM MATH TO PLAY</div><h3>How Lattice Lock Connects</h3><p>Real lattice cryptography operates in high-dimensional mathematical structures. Lattice Lock turns selected intuitions about constraints, keys and paths into an approachable daily puzzle. It does not implement ML-KEM.</p><span class="status live">Learning content</span></article>
+  </div>
+  <div class="note">MULTA's educational puzzles are analogies, not cryptographic protocols. They do not generate ML-KEM keys, encapsulate secrets or provide security guarantees.</div>
+</div></section>
+<section class="section" id="bounty"><div class="wrap">
+  <div class="bounty"><div><div class="kicker">05 / GLOBAL COMMUNITY CHALLENGE</div><h2>SOLVE THE NODES.<br>EARN USDC.</h2><p class="small">The first 30-day community challenge is planned to begin 1 January 2027 (UTC). Participation is intended to be free. Prizes are subject to funding, final rules and eligibility conditions; this page does not represent that funds are already escrowed or available.</p><span class="status plan">Planned · terms pending</span></div><div><div class="amount">5,600 <span style="font-size:.42em">USDC</span></div><p class="small">Proposed total prize pool</p><p class="small">Basic 300 · Advanced 800<br>Expert 1,500 · Special 3,000</p></div></div>
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="head"><div><div class="kicker">06 / ROADMAP</div><h2>Build carefully.<br>Ship what works.</h2></div><p class="intro">MULTA will distinguish working software from prototypes and long-term exploration. Roadmap items are not delivery guarantees.</p></div>
+  <div class="roadmap">
+    <article class="card"><div class="num">NOW / AVAILABLE</div><h3>Interactive foundation</h3><p>Lattice Lock game, PQC introductory content, public project repositories and the first MULTA backend candidate.</p><span class="status live">Partially live</span></article>
+    <article class="card"><div class="num">NEXT / VALIDATION</div><h3>AI and security tools</h3><p>Stage and validate PQC reference scanning, Solidity pattern screening, AI research and multi-role review.</p><span class="status build">In development</span></article>
+    <article class="card"><div class="num">LATER / EXPLORATION</div><h3>Agent ecosystem</h3><p>More capable security workflows, verified challenge creation, developer integrations and sustainable ecosystem services.</p><span class="status plan">Future direction</span></article>
+  </div>
+</div></section>
+<section class="section"><div class="wrap"><div class="bounty" style="border-color:#4b3b70"><div><div class="kicker">BUILDING IN PUBLIC</div><h2>Open ideas.<br>Verifiable progress.</h2><p class="small">Follow the development of MULTA, explore the code and help us improve the learning and security experience.</p></div><div class="actions"><a class="btn primary" href="https://github.com/QDay-ai" target="_blank" rel="noopener">GitHub ↗</a><a class="btn ghost" href="https://x.com/QDay_Labs" target="_blank" rel="noopener">Follow on X ↗</a></div></div></div></section>
+</main>
+<footer><div class="wrap foot"><a class="brand" href="#top"><span class="logo"><span>M</span></span><span>MULTA</span></a><span>Building Intelligence for the Post-Quantum Era.</span><div class="footlinks"><a href="https://github.com/QDay-ai" target="_blank" rel="noopener">GitHub</a><a href="https://x.com/QDay_Labs" target="_blank" rel="noopener">X / Community</a><a href="#top">Back to top ↑</a></div></div></footer>
 </body>
 </html>
