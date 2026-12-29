@@ -5,7 +5,7 @@ const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
 assert.match(html,/<!doctype html>/i);
 assert.match(html,/<html lang="en">/i);
 assert.match(html,/<title>MULTA — Intelligence for the Post-Quantum Era<\/title>/);
-assert.match(html,/<meta name="viewport"/);
+assert.match(html,/<meta name="viewport"/);\nassert.match(html,/<meta property="og:title"/);\nassert.match(html,/<link rel="canonical"/);
 for(const id of ['top','ecosystem','intelligence','lattice','learn','bounty']) {
   assert.match(html,new RegExp('id="'+id+'"'));
 }
@@ -16,5 +16,5 @@ for(const match of html.matchAll(/href="#([^"]+)"/g)) {
 assert.doesNotMatch(html,/href\s*=\s*["']javascript:/i);
 assert.match(html,/STAGING API NOT DEPLOYED/);
 assert.match(html,/does not implement ML-KEM/);
-assert.match(html,/subject to funding/);
+assert.match(html,/subject to funding/);\nassert.match(html,/no entry fee, token purchase or NFT is required/);
 console.log('MULTA landing page checks passed.');
